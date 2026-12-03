@@ -21,6 +21,8 @@ public class BHV_EnemyVision : MonoBehaviour
     [SerializeField] float searchTick;
     [SerializeField] Transform stalkTarget;
 
+    public Transform StalkTarget => stalkTarget;
+
     private void OnValidate()
     {
         bGraph = bGraph ?? GetComponent<BehaviorGraphAgent>();
@@ -57,7 +59,7 @@ public class BHV_EnemyVision : MonoBehaviour
     {
         RaycastHit hit;
         Vector3 dir = check.transform.position - transform.position;
-        if (Physics.Raycast(transform.position + dir.normalized, dir, out hit, dir.magnitude, visionMask))
+        if (Physics.Raycast(transform.position + dir.normalized, dir, out hit, dir.magnitude * 2, visionMask))
         {
             Logger.LogMessage($"{hit.collider} : {check}");
             if (hit.collider == check)
