@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 1245169534290862827}
   - component: {fileID: 8242008707736627800}
   - component: {fileID: 1338866080156007008}
-  m_Layer: 6
+  m_Layer: 14
   m_Name: Hitbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -143,6 +143,12 @@ MonoBehaviour:
   collisionExceptions:
   - {fileID: 393652685395581747}
   - {fileID: 3265216948698605860}
+  testArgs:
+    name: 
+    power: 0
+    knockback: 0
+    damageType: 1
+    exceptions: []
 --- !u!54 &1338866080156007008
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -329,6 +335,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 456b18d5145066440a1e26ee2645d9e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EventBus_Thea
+  animator: {fileID: 4690249887211437896}
   eventContainer:
     reorderableList:
       canAdd: 1
@@ -5859,7 +5866,7 @@ GameObject:
   - component: {fileID: 9020042717883265158}
   - component: {fileID: 5357265565354973579}
   - component: {fileID: 7978295145978714793}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Orb
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6234,7 +6241,9 @@ GameObject:
   - component: {fileID: 5724850283260637267}
   - component: {fileID: 4680991544709003436}
   - component: {fileID: 163190083760702170}
-  m_Layer: 6
+  - component: {fileID: 1177759015370390139}
+  - component: {fileID: 4405736384317754516}
+  m_Layer: 14
   m_Name: PlayerController
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -6678,14 +6687,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Health
   baseStatProfile: {fileID: 11400000, guid: 455f94503faa4c649909954d69579d6b, type: 2}
   m_renderer: {fileID: 676974385920065899}
-  m_currentHealth: 100
+  m_currentHealth: 110
   m_currentStance: 100
-  m_level: 0
-  m_maxHealth: 100
-  m_physDef: 10
-  m_elemDef: 10
-  m_physAtk: 10
-  m_elemAtk: 10
+  m_level: 1
+  m_maxHealth: 110
+  m_physDef: 11
+  m_elemDef: 11
+  m_physAtk: 11
+  m_elemAtk: 11
+  m_stanceRecovCD: 1
+  m_stanceRecovSpeed: 1
+  m_stanceThreshLight: 75
+  m_stanceThreshMedium: 50
+  m_stanceThreshHeavy: 25
+  m_stanceThreshKnockdown: 0
+  m_canStanceRecover: 0
+  m_stanceRecoverCdTime: 0
   m_physAtkScl: 1
   m_elemAtkScl: 1
   HealthHitZero:
@@ -6694,6 +6711,81 @@ MonoBehaviour:
   DeliverHitboxArgs:
     m_PersistentCalls:
       m_Calls: []
+  CurrentHealthChanged:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 361677365776527987}
+        m_TargetAssemblyTypeName: Player.PlayerController, Assembly-CSharp
+        m_MethodName: OnChangeCurrentHealth
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  StanceThreshLightEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2310791409441910849}
+        m_TargetAssemblyTypeName: EventBus_Thea, Assembly-CSharp
+        m_MethodName: SetHitstunAnimParameter
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 4
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  StanceThreshMedEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2310791409441910849}
+        m_TargetAssemblyTypeName: EventBus_Thea, Assembly-CSharp
+        m_MethodName: SetHitstunAnimParameter
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 3
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  StanceThreshHeavyEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2310791409441910849}
+        m_TargetAssemblyTypeName: EventBus_Thea, Assembly-CSharp
+        m_MethodName: SetHitstunAnimParameter
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 2
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  StanceThreshKnockdownEvent:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 2310791409441910849}
+        m_TargetAssemblyTypeName: EventBus_Thea, Assembly-CSharp
+        m_MethodName: SetHitstunAnimParameter
+        m_Mode: 4
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 1
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &163190083760702170
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6724,6 +6816,54 @@ MonoBehaviour:
   OnDamageTypeEffects:
     m_PersistentCalls:
       m_Calls: []
+--- !u!65 &1177759015370390139
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9192141823788128780}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 1
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.5, y: 2, z: 0.5}
+  m_Center: {x: 0, y: 1, z: 0}
+--- !u!54 &4405736384317754516
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9192141823788128780}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
 --- !u!1001 &2289139216421690425
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7189,25 +7329,35 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4486761304942981952}
     m_Modifications:
+    - target: {fileID: 380060484229907214, guid: 383f8988d73bb5244b4bca72a6cb10b2,
+        type: 3}
+      propertyPath: stopAction
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 380060484229907214, guid: 383f8988d73bb5244b4bca72a6cb10b2,
+        type: 3}
+      propertyPath: lengthInSec
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 1274881154097105284, guid: 383f8988d73bb5244b4bca72a6cb10b2,
         type: 3}
       propertyPath: m_Layer
-      value: 2
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 1328038240485203406, guid: 383f8988d73bb5244b4bca72a6cb10b2,
         type: 3}
       propertyPath: m_Layer
-      value: 2
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 2835996012023333585, guid: 383f8988d73bb5244b4bca72a6cb10b2,
         type: 3}
       propertyPath: m_Layer
-      value: 2
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 4784815226214061524, guid: 383f8988d73bb5244b4bca72a6cb10b2,
         type: 3}
       propertyPath: m_Layer
-      value: 2
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 5546660140624751385, guid: 383f8988d73bb5244b4bca72a6cb10b2,
         type: 3}
@@ -7222,7 +7372,7 @@ PrefabInstance:
     - target: {fileID: 6417772369610588347, guid: 383f8988d73bb5244b4bca72a6cb10b2,
         type: 3}
       propertyPath: m_Layer
-      value: 2
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 6417772369610588347, guid: 383f8988d73bb5244b4bca72a6cb10b2,
         type: 3}
@@ -7232,12 +7382,12 @@ PrefabInstance:
     - target: {fileID: 6492673253340991040, guid: 383f8988d73bb5244b4bca72a6cb10b2,
         type: 3}
       propertyPath: m_Layer
-      value: 2
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 6627725574477902416, guid: 383f8988d73bb5244b4bca72a6cb10b2,
         type: 3}
       propertyPath: m_Layer
-      value: 2
+      value: 14
       objectReference: {fileID: 0}
     - target: {fileID: 6627725574477902416, guid: 383f8988d73bb5244b4bca72a6cb10b2,
         type: 3}
@@ -7312,10 +7462,11 @@ PrefabInstance:
     - target: {fileID: 8999460053342766751, guid: 383f8988d73bb5244b4bca72a6cb10b2,
         type: 3}
       propertyPath: m_Layer
-      value: 2
+      value: 14
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 7759505676050431576, guid: 383f8988d73bb5244b4bca72a6cb10b2, type: 3}
+    - {fileID: 5546660140624751385, guid: 383f8988d73bb5244b4bca72a6cb10b2, type: 3}
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
@@ -7562,7 +7713,7 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: 0cff925df9ea07e418294e3cabe524da,
         type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 919132149155446097, guid: 0cff925df9ea07e418294e3cabe524da,
         type: 3}

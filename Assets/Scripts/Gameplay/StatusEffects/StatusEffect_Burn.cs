@@ -28,6 +28,11 @@ public class StatusEffect_Burn : MonoBehaviour, IStatusEffect
             Destroy(this.gameObject);
         }
 
+        if(target.GetComponentsInChildren<StatusEffect_Burn>().Length > 1)
+        {
+            Destroy(this.gameObject);
+        }
+
         statusToAffect = target.GetComponent<Status>();
         destructableToAffect = target.GetComponent<Destructable>();
         if(destructableToAffect != null)
@@ -40,7 +45,7 @@ public class StatusEffect_Burn : MonoBehaviour, IStatusEffect
 
     void InitVfx(GameObject target)
     {
-        Renderer r = target.GetComponent<Renderer>();
+        Renderer r = statusToAffect?.Renderer ?? destructableToAffect?.Renderer ?? target.GetComponent<Renderer>();
         var shape = fireParticles.shape;
 
         if (r is SkinnedMeshRenderer s)
@@ -48,6 +53,8 @@ public class StatusEffect_Burn : MonoBehaviour, IStatusEffect
             shape.shapeType = ParticleSystemShapeType.SkinnedMeshRenderer;
             shape.meshShapeType = ParticleSystemMeshShapeType.Vertex;
             shape.skinnedMeshRenderer = s;
+
+            fireParticles.Play();
             return;
         }
 

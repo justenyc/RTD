@@ -5,6 +5,9 @@ using UnityEngine;
 public class Destructable : MonoBehaviour
 {
     [SerializeField] float burnTime = 3f;
+    [SerializeField] Renderer m_renderer;
+
+    public Renderer Renderer => m_renderer;
     delegate void DestructableDelegate(GameObject affected);
 
     Dictionary<Hitbox.DamageType, DestructableDelegate> dict = new Dictionary<Hitbox.DamageType, DestructableDelegate>()

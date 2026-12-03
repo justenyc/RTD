@@ -1,3 +1,5 @@
+using System.Linq;
+using System.Collections;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Events;
@@ -14,6 +16,7 @@ public class Status : MonoBehaviour
     [SerializeField] float m_currentHealth;
     [SerializeField] float m_currentStance = 100f;
 
+
     [Header("Static Stats")]
     [SerializeField] int m_level = 1;
     [SerializeField] float m_maxHealth;
@@ -21,6 +24,16 @@ public class Status : MonoBehaviour
     [SerializeField] float m_elemDef;
     [SerializeField] float m_physAtk;
     [SerializeField] float m_elemAtk;
+    [SerializeField] float m_stanceRecovCD;
+    [SerializeField] float m_stanceRecovSpeed;
+    [SerializeField] float m_stanceThreshLight;
+    [SerializeField] float m_stanceThreshMedium;
+    [SerializeField] float m_stanceThreshHeavy;
+    [SerializeField] float m_stanceThreshKnockdown;
+
+    [Header("Debug")]
+    [SerializeField] bool m_canStanceRecover;
+    [SerializeField] float m_stanceRecoverCdTime;
 
     // For when we want other stuff other than the character's stats to affect damage. IE) Equipment, buffs, etc.
     [SerializeField] float m_physAtkScl = 1;
@@ -29,13 +42,20 @@ public class Status : MonoBehaviour
     public int Level => m_level;
     public float MaxHealth => m_maxHealth;
     public float CurrentHealth => m_currentHealth;
+    public float CurrentStance => m_currentStance;
     public float PhysDef => m_physDef;
     public float ElemDef => m_elemDef;
     public float PhysAtk => m_physAtk;
     public float ElemAtk => m_elemAtk;
-    
+    public Renderer Renderer => m_renderer;
+
     public UnityEvent HealthHitZero;
     public UnityEvent<Hitbox.Args> DeliverHitboxArgs;
+    public UnityEvent<Status> CurrentHealthChanged;
+    public UnityEvent StanceThreshLightEvent;
+    public UnityEvent StanceThreshMedEvent;
+    public UnityEvent StanceThreshHeavyEvent;
+    public UnityEvent StanceThreshKnockdownEvent;
 
     public void CalculateStats()
     {
@@ -50,6 +70,20 @@ public class Status : MonoBehaviour
         m_physAtk = baseStatProfile.PhysAtk * (1 + baseStatProfile.Strength / 100 * m_level);
 
         m_elemAtk = baseStatProfile.ElemAtk * (1 + baseStatProfile.Mysticism / 100 * m_level);
+
+        m_currentStance = baseStatProfile.BaseStance;
+        
+        m_stanceRecovCD = baseStatProfile.StanceRecoverCd;
+
+        m_stanceRecovSpeed = baseStatProfile.StanceRecovSpeed;
+
+        m_stanceThreshLight = baseStatProfile.StanceThresholdLight;
+
+        m_stanceThreshMedium = baseStatProfile.StanceThresholdMedium;
+
+        m_stanceThreshHeavy = baseStatProfile.StanceThresholdHeavy;
+
+        m_stanceThreshKnockdown = baseStatProfile.StanceThresholdKnockdown;
     }
 
     public void ChangeMaxHealth(float value)
@@ -59,15 +93,18 @@ public class Status : MonoBehaviour
 
     public void ChangeCurrentHealth(float value)
     {
-        //TODO: if value is positive then apply healing VFX
         m_currentHealth = Mathf.Clamp(m_currentHealth + value, 0, m_maxHealth);
 
+        //If value is positive then apply healing VFX;
         if (value > 0 && m_renderer != null)
         {
             DB_SO.instance.statusEffectsSO.ApplyEffect(Status_Effects.StatusEffect.Heal, m_renderer);
         }
 
-        InGameUiManager.instance.UpdateHealthBar(this);
+        if (CurrentHealthChanged != null)
+        {
+            CurrentHealthChanged.Invoke(this);
+        }
 
         if (m_currentHealth <= 0)
         {
@@ -95,11 +132,56 @@ public class Status : MonoBehaviour
 
         Logger.LogMessage($"{gameObject.name} received <color=red>{damageCalculation}</color> damage");
         ChangeCurrentHealth(-damageCalculation);
+        ChangeCurrentStance(m_currentStance - args.knockback);
     }
 
     public void TakeDamage(float amount)
     {
         ChangeCurrentHealth(-amount);
+    }
+
+    public void ChangeCurrentStance(float amount)
+    {
+        this.StopAllCoroutines();
+        m_currentStance = amount;
+
+        var hsThresh = new (float MaxThreshold, UnityEvent Execute)[]
+        {
+            (m_stanceThreshKnockdown, StanceThreshKnockdownEvent),
+            (m_stanceThreshHeavy, StanceThreshHeavyEvent),
+            (m_stanceThreshMedium, StanceThreshMedEvent),
+            (m_stanceThreshLight, StanceThreshLightEvent),
+        };
+
+        hsThresh.FirstOrDefault(r => m_currentStance <= r.MaxThreshold).Execute?.Invoke();
+        StartCoroutine(DelayBeforeStanceRecover(m_stanceRecovCD));
+    }
+
+    IEnumerator DelayBeforeStanceRecover(float delayTime)
+    {
+        //Logger.LogMessage("Delay Started");
+        m_canStanceRecover = false;
+        m_stanceRecoverCdTime = 0;
+
+        while (m_stanceRecoverCdTime < m_stanceRecovCD)
+        {
+            yield return new WaitForSeconds(Time.deltaTime);
+            m_stanceRecoverCdTime += Time.deltaTime;
+        }
+        
+        m_canStanceRecover = true;
+        StartCoroutine(RecoverStance());
+    }
+
+    IEnumerator RecoverStance()
+    {
+        //Logger.LogMessage("Recov stance started");
+        while (m_canStanceRecover && m_currentStance < baseStatProfile.BaseStance)
+        {
+            yield return new WaitForSeconds(Time.deltaTime);
+            m_currentStance += m_stanceRecovSpeed * Time.deltaTime;
+            m_currentStance = Mathf.Clamp(m_currentStance, 0, baseStatProfile.BaseStance);
+        }
     }
 
     // Currently just for debugging. Don't use for anything else
@@ -133,7 +215,7 @@ public class Status : MonoBehaviour
 
         Hitbox.Args args = new Hitbox.ArgsBuilder()
             .WithPower(power)
-            .WithKnockback(power / 10)
+            .WithKnockback(baseArgs.knockback)
             .WithDamageType(baseArgs.damageType)
             .Build();
 
@@ -143,7 +225,7 @@ public class Status : MonoBehaviour
 }
 
 [CustomEditor(typeof(Status))]
-public class Status_Inspector : Editor 
+public class Status_Inspector : Editor
 {
     public override void OnInspectorGUI()
     {
@@ -151,7 +233,7 @@ public class Status_Inspector : Editor
 
         Status status = (Status)target;
 
-        if(GUILayout.Button("Calculate Stats"))
+        if (GUILayout.Button("Calculate Stats"))
         {
             status.CalculateStats();
         }

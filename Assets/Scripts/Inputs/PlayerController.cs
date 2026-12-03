@@ -187,7 +187,11 @@ namespace Player
             m_canItemSwap = b;
         }
         #endregion
-
+        
+        public void OnChangeCurrentHealth(Status s)
+        {
+            InGameUiManager.instance.UpdateHealthBar(s);
+        }
 
         public void CycleItemPrev(InputAction.CallbackContext context)
         {
@@ -224,9 +228,12 @@ namespace Player
 
         public void OnHit(Hurtbox hurtbox)
         {
-            var a = m_animator.GetCurrentAnimatorClipInfo(0)[0].clip.name;
-            Logger.LogMessage(a);
-            hurtbox.PostOnHurt(m_status.GenerateHbArgs(m_attackDB.GetArgsByName(a)));
+            string a = m_animator.GetCurrentAnimatorClipInfo(0)[0].clip.name;
+            //Logger.LogMessage(a);
+            Hitbox.Args args = m_attackDB.GetArgsByName(a);
+
+            if(args != null)
+                hurtbox.PostOnHurt(m_status.GenerateHbArgs(args));
         }
 
         public void ResetAnimParams()

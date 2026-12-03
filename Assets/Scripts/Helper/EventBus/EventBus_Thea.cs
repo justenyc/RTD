@@ -4,6 +4,7 @@ using RotaryHeart.Lib.SerializableDictionary;
 
 public class EventBus_Thea : EventBus
 {
+    [SerializeField] Animator animator;
     [SerializeField] SerializableDictionaryBase<EventId, UnityEvent> eventContainer;
 
     [Header("Debug")]
@@ -47,5 +48,15 @@ public class EventBus_Thea : EventBus
         {
             eventContainer[id]?.Invoke();
         }
+    }
+
+    public void SetHitstunAnimParameter(float f)
+    {
+        animator.SetFloat("HitstunAnim", f);
+    }
+
+    public void ResetAnimParams()
+    {
+        animator.SetFloat("HitstunAnim", 0);
     }
 }

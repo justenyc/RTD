@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 7619686234977612585}
   - component: {fileID: 7379416532206901296}
+  - component: {fileID: 394876299160036645}
+  - component: {fileID: 8275233189432373636}
   m_Layer: 0
   m_Name: Agent
   m_TagString: Untagged
@@ -56,6 +58,89 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &394876299160036645
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 57474175689397058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e8292518aec8d9e4fbcd5d977a51c5b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
+  OnHurt:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 8275233189432373636}
+        m_TargetAssemblyTypeName: Status, Assembly-CSharp
+        m_MethodName: TakeDamage
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+  OnDamageTypeEffects:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &8275233189432373636
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 57474175689397058}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a2129105fcc343b4ea4580dbe5a2f7cf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Status
+  baseStatProfile: {fileID: 11400000, guid: b9b78edb9fbf0c34e98a75285c128b60, type: 2}
+  m_renderer: {fileID: 0}
+  m_currentHealth: 0
+  m_currentStance: 100
+  m_level: 1
+  m_maxHealth: 0
+  m_physDef: 0
+  m_elemDef: 0
+  m_physAtk: 0
+  m_elemAtk: 0
+  m_stanceRecovCD: 0
+  m_stanceRecovSpeed: 0
+  m_stanceThreshLight: 0
+  m_stanceThreshMedium: 0
+  m_stanceThreshHeavy: 0
+  m_stanceThreshKnockdown: 0
+  m_canStanceRecover: 0
+  m_stanceRecoverCdTime: 0
+  m_physAtkScl: 1
+  m_elemAtkScl: 1
+  HealthHitZero:
+    m_PersistentCalls:
+      m_Calls: []
+  DeliverHitboxArgs:
+    m_PersistentCalls:
+      m_Calls: []
+  CurrentHealthChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  StanceThreshLightEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  StanceThreshMedEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  StanceThreshHeavyEvent:
+    m_PersistentCalls:
+      m_Calls: []
+  StanceThreshKnockdownEvent:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &4145850628202050345
 GameObject:
   m_ObjectHideFlags: 0
@@ -207,8 +292,8 @@ MonoBehaviour:
   visionMask:
     serializedVersion: 2
     m_Bits: 577
-  collidersInRadius: []
   searchTick: 0
+  stalkTarget: {fileID: 0}
 --- !u!54 &3898599156640502268
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -496,7 +581,7 @@ GameObject:
   - component: {fileID: 6325814084153651382}
   - component: {fileID: 7714051719917360561}
   m_Layer: 3
-  m_Name: Capsule
+  m_Name: Hurtbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -588,7 +673,7 @@ CapsuleCollider:
     serializedVersion: 2
     m_Bits: 0
   m_LayerOverridePriority: 0
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
@@ -668,10 +753,8 @@ GameObject:
   - component: {fileID: 4507030560216958159}
   - component: {fileID: 6534678272941925446}
   - component: {fileID: 250724699613484501}
-  - component: {fileID: 1464005756567207714}
-  - component: {fileID: 5258331662365844094}
-  m_Layer: 13
-  m_Name: Cube
+  m_Layer: 14
+  m_Name: DebugHitbox
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -784,7 +867,7 @@ MonoBehaviour:
   OnHitEvent:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 5258331662365844094}
+      - m_Target: {fileID: 0}
         m_TargetAssemblyTypeName: Status, Assembly-CSharp
         m_MethodName: DealDamageDefault
         m_Mode: 0
@@ -799,74 +882,9 @@ MonoBehaviour:
   collisionExceptions:
   - {fileID: 6325814084153651382}
   - {fileID: 5356406703116129349}
---- !u!114 &1464005756567207714
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8198388516015625091}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e8292518aec8d9e4fbcd5d977a51c5b4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Hurtbox
-  OnHurt:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 5258331662365844094}
-        m_TargetAssemblyTypeName: Status, Assembly-CSharp
-        m_MethodName: TakeDamage
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-  OnDamageTypeEffects:
-    m_PersistentCalls:
-      m_Calls: []
---- !u!114 &5258331662365844094
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8198388516015625091}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a2129105fcc343b4ea4580dbe5a2f7cf, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Status
-  baseStatProfile: {fileID: 11400000, guid: b9b78edb9fbf0c34e98a75285c128b60, type: 2}
-  m_currentHealth: 101
-  m_currentStance: 100
-  m_level: 1
-  m_maxHealth: 101
-  m_physDef: 1.01
-  m_elemDef: 1.01
-  m_physAtk: 1.01
-  m_elemAtk: 1.01
-  m_physAtkScl: 1
-  m_elemAtkScl: 1
-  HealthHitZero:
-    m_PersistentCalls:
-      m_Calls: []
-  DeliverHitboxArgs:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 250724699613484501}
-        m_TargetAssemblyTypeName: Hitbox, Assembly-CSharp
-        m_MethodName: SetArgs
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
+  testArgs:
+    name: 
+    power: 0
+    knockback: 0
+    damageType: 1
+    exceptions: []

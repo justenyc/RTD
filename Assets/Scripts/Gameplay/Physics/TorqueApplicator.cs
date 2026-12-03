@@ -30,7 +30,7 @@ public class TorqueApplicator : MonoBehaviour
     {
         if(onStart)
         {
-            Logger.LogMessage($"{transform.right} + {torqueAxis} = {transform.right + torqueAxis}");
+            //Logger.LogMessage($"{transform.right} + {torqueAxis} = {transform.right + torqueAxis}");
             bodyToAffect.AddRelativeTorque(torqueAxis * strength);
         }
     }

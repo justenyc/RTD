@@ -1,0 +1,62 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9110ea1c9c9c51f4794d83b4a104d96d, type: 3}
+  m_Name: DB_Attack_Shambler
+  m_EditorClassIdentifier: Assembly-CSharp::AttackDB_SO
+  DB:
+    reorderableList:
+      canAdd: 1
+      canRemove: 1
+      draggable: 1
+      expandable: 1
+      multipleSelection: 1
+      isExpanded: 1
+      label:
+        m_Text: Keys
+        m_Image: {fileID: 0}
+        m_Tooltip: 
+        m_TextWithWhitespace: "Keys\u200B"
+      headerHeight: 18
+      footerHeight: 13
+      slideEasing: 0.15
+      verticalSpacing: 2
+      showDefaultBackground: 1
+      elementDisplayType: 0
+      elementNameProperty: 
+      elementNameOverride: 
+      elementIcon: {fileID: 0}
+    reqReferences: {fileID: 0}
+    isExpanded: 1
+    _keyValues:
+    - Armature_Sham_Slap_S_R
+    - Armature_Sham_SlapA_R
+    - Armature_Sham_Tackle_R
+    _keys:
+    - Armature_Sham_Slap_S_R
+    - Armature_Sham_SlapA_R
+    - Armature_Sham_Tackle_R
+    _values:
+    - name: Shambler Slap
+      power: 10
+      knockback: 26
+      damageType: 1
+      exceptions: []
+    - name: Shambler Swipe
+      power: 15
+      knockback: 26
+      damageType: 1
+      exceptions: []
+    - name: Shambler Tackle
+      power: 25
+      knockback: 76
+      damageType: 1
+      exceptions: []

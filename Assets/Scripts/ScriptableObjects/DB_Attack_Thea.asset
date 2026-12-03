@@ -47,16 +47,16 @@ MonoBehaviour:
     _values:
     - name: Neck Slash
       power: 2
-      knockback: 2
+      knockback: 25
       damageType: 0
       exceptions: []
     - name: Stepping Slash
       power: 2
-      knockback: 2
+      knockback: 25
       damageType: 0
       exceptions: []
     - name: Turning Rising Slash
       power: 6
-      knockback: 3
+      knockback: 26
       damageType: 0
       exceptions: []

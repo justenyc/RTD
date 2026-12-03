@@ -11,7 +11,7 @@ public class AttackDB_SO : ScriptableObject
         if(!DB.ContainsKey(s))
         {
             Logger.LogError($"<color=yellow>{s}</color> was not found in <color=#90EE90>{this.name}</color>");
-            return default;
+            return null;
         }
         return DB[s];
     }
