@@ -10,12 +10,17 @@ public class EventBus_Shambler : EventBus
     [SerializeField] Animator animator;
     [SerializeField] AttackDB_SO attackDB;
     [SerializeField] BHV_EnemyVision vision;
-    [SerializeField] float tackleTime = 0.5f;
+    [SerializeField] float tackleDuration = 0.5f;
+    [SerializeField] float tackleStopDistance = 1f;
     [SerializeField] AnimationCurve tackleLerpCurve;
     [SerializeField] SerializableDictionaryBase<EventId, UnityEvent> eventContainer;
 
     [Header("Debug")]
     [SerializeField] bool logEvents = false;
+    [SerializeField] float tackleTime = 0f;
+    [SerializeField] LateUpdateUtil lateUpdateUtil;
+    [SerializeField] Vector3 startPos;
+    [SerializeField] Vector3 lungeVelocity;
 
     [System.Serializable]
     public enum EventId
@@ -23,7 +28,13 @@ public class EventBus_Shambler : EventBus
         None,
         EnableHitbox,
         DisableHitbox,
-        Reset
+        Reset,
+        EnableTracking,
+        DisableTracking,
+        StartLunge,
+        EndLunge,
+        EnableTackleHitbox,
+        DisableTackleHitbox
     }
 
     public UnityEvent GetEvent(EventId id)
@@ -63,23 +74,69 @@ public class EventBus_Shambler : EventBus
 
     public void LungeToTarget()
     {
-        animator.enabled = false;
-        transform.DOMove(vision.StalkTarget.position, tackleTime).OnComplete(() => animator.enabled = true);
+        Vector3 targetPos = vision.StalkTarget.position + (transform.position - vision.StalkTarget.position).normalized * tackleStopDistance;
+        lungeVelocity = new Vector3(
+            targetPos.x / tackleDuration - transform.position.x / tackleDuration,
+            0, //vision.StalkTarget.position.y / tackleDuration - transform.position.y / tackleDuration,
+            targetPos.z / tackleDuration - transform.position.z / tackleDuration);
 
-        //StartCoroutine(TackleLerp());
+        Logger.LogMessage($"{lungeVelocity}");
     }
 
-    IEnumerator TackleLerp()
+    public void LungeLerp()
     {
-        Logger.LogMessage("Started TackleLerp");
-        animator.enabled = false;
-        float time = 0;
-        while(time < tackleTime)
-        {
-            yield return new WaitForSeconds(Time.deltaTime);
-            time += Time.deltaTime;
-            transform.position = Vector3.Lerp(transform.position, vision.StalkTarget.position, tackleTime);
-        }
-        animator.enabled = true;
+        transform.Translate(lungeVelocity * Time.deltaTime, Space.World);
     }
+
+    //public void LungeToTarget()
+    //{
+    //    tackleTime = 0;
+    //    startPos = transform.position;
+    //    lateUpdateUtil.enabled = true;
+    //}
+
+
+    ////Set this in lateUpdateUtil's LateUpdate event 
+    //public void LungeLerp()
+    //{
+    //    //transform.position = Vector3.Lerp(startPos, vision.StalkTarget.position, tackleLerpCurve.Evaluate(tackleTime / tackleDuration));
+    //    //tackleTime += Time.deltaTime;
+
+    //    //if (Vector3.Distance(transform.position, vision.StalkTarget.position) < tackleStopDistance || tackleTime > tackleDuration)
+    //    //{
+    //    //    lateUpdateUtil.enabled = false;
+    //    //}
+
+    //    if(tackleTime >= tackleDuration)
+    //    {
+    //        lateUpdateUtil.enabled = false;
+    //    }
+    //}
+
+    //public void LungeToTarget()
+    //{
+    //    animator.enabled = false;
+
+    //    StopAllCoroutines();
+    //    StartCoroutine(TackleLerp());
+    //}
+
+    //IEnumerator TackleLerp()
+    //{
+    //    Logger.LogMessage("Started TackleLerp");
+    //    Vector3 startPos = transform.position;
+    //    animator.enabled = false;
+
+
+    //    float time = 0;
+    //    //while(time < tackleDuration)
+    //    while(Vector3.Distance(transform.position, vision.StalkTarget.position) > tackleStopDistance)
+    //    {
+    //        yield return null;
+    //        //transform.position = Vector3.Lerp(startPos, vision.StalkTarget.position + (startPos - vision.StalkTarget.position).normalized * tackleStopDistance, tackleLerpCurve.Evaluate(time / tackleTime));
+    //        transform.position = Vector3.Lerp(startPos, vision.StalkTarget.position, tackleLerpCurve.Evaluate(time / tackleDuration));
+    //        time += Time.deltaTime;
+    //    }
+    //    animator.enabled = true;
+    //}
 }

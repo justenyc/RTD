@@ -13,8 +13,6 @@ public class RotateTowards : MonoBehaviour
             transform.LookAt(target);
             return;
         }
-
-        transform.LookAt(target);
     }
 
     public void OverrideTargetTransform(Vector3 position)
