@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 namespace Player
 {
@@ -234,6 +235,11 @@ namespace Player
 
             if(args != null)
                 hurtbox.PostOnHurt(m_status.GenerateHbArgs(args));
+        }
+
+        public void OnDeath()
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name, LoadSceneMode.Single);
         }
 
         public void ResetAnimParams()

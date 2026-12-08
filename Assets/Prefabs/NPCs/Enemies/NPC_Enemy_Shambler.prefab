@@ -1033,6 +1033,10 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 8338718030468567475}
+    - targetCorrespondingSourceObject: {fileID: 57474175689397058, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 8126717644331304563}
   m_SourcePrefab: {fileID: 100100000, guid: 386b0ee1f056bc643ae633269efc8d08, type: 3}
 --- !u!1 &1440201867590559774 stripped
 GameObject:
@@ -1094,14 +1098,8 @@ MonoBehaviour:
   animator: {fileID: 8614230739553245178}
   attackDB: {fileID: 11400000, guid: 9e71e1c82f777c64db11aa06b610d879, type: 2}
   vision: {fileID: 2762830829405631547}
-  tackleDuration: 0.5
-  tackleStopDistance: 1
-  tackleLerpCurve:
-    serializedVersion: 2
-    m_Curve: []
-    m_PreInfinity: 2
-    m_PostInfinity: 2
-    m_RotationOrder: 4
+  tackleDuration: 0.3
+  tackleStopDistance: 0
   eventContainer:
     reorderableList:
       canAdd: 1
@@ -1126,8 +1124,8 @@ MonoBehaviour:
       elementIcon: {fileID: 0}
     reqReferences: {fileID: 0}
     isExpanded: 1
-    _keyValues: 010000000200000003000000
-    _keys: 010000000200000003000000
+    _keyValues: 010000000200000003000000050000000400000006000000070000000800000009000000
+    _keys: 010000000200000003000000050000000400000006000000070000000800000009000000
     _values:
     - m_PersistentCalls:
         m_Calls:
@@ -1171,9 +1169,105 @@ MonoBehaviour:
             m_StringArgument: 
             m_BoolArgument: 0
           m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1504893034877734646}
+          m_TargetAssemblyTypeName: RotateTowards, Assembly-CSharp
+          m_MethodName: set_enabled
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1504893034877734646}
+          m_TargetAssemblyTypeName: RotateTowards, Assembly-CSharp
+          m_MethodName: set_enabled
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 3721383063909199399}
+          m_TargetAssemblyTypeName: EventBus_Shambler, Assembly-CSharp
+          m_MethodName: LungeToTarget
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 8126717644331304563}
+          m_TargetAssemblyTypeName: LateUpdateUtil, Assembly-CSharp
+          m_MethodName: set_enabled
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 8126717644331304563}
+          m_TargetAssemblyTypeName: LateUpdateUtil, Assembly-CSharp
+          m_MethodName: set_enabled
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 5738609274702230998}
+          m_TargetAssemblyTypeName: UnityEngine.BoxCollider, UnityEngine
+          m_MethodName: set_enabled
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 5738609274702230998}
+          m_TargetAssemblyTypeName: UnityEngine.BoxCollider, UnityEngine
+          m_MethodName: set_enabled
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
   logEvents: 1
-  tackleTime: 0.5
-  lateUpdateUtil: {fileID: 0}
+  tackleTime: 0.25
+  lateUpdateUtil: {fileID: 8126717644331304563}
   startPos: {x: 0, y: 0, z: 0}
   lungeVelocity: {x: 0, y: 0, z: 0}
 --- !u!114 &1504893034877734646
@@ -1183,7 +1277,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1440201867590559774}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: e587b9acd1da0c74eb96ad2c5017818c, type: 3}
   m_Name: 
@@ -1215,6 +1309,33 @@ CharacterController:
   m_SkinWidth: 0.08
   m_MinMoveDistance: 0.001
   m_Center: {x: 0, y: 1.3, z: 0}
+--- !u!114 &8126717644331304563
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1440201867590559774}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 484844e5201dc5e498c59fedf75032a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LateUpdateUtil
+  PostLateUpdate:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 3721383063909199399}
+        m_TargetAssemblyTypeName: EventBus_Shambler, Assembly-CSharp
+        m_MethodName: LungeLerp
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &2762830829405631547 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 3848083451388825447, guid: 386b0ee1f056bc643ae633269efc8d08,

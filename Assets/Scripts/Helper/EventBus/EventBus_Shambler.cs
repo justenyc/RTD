@@ -12,7 +12,7 @@ public class EventBus_Shambler : EventBus
     [SerializeField] BHV_EnemyVision vision;
     [SerializeField] float tackleDuration = 0.5f;
     [SerializeField] float tackleStopDistance = 1f;
-    [SerializeField] AnimationCurve tackleLerpCurve;
+    //[SerializeField] AnimationCurve tackleLerpCurve;
     [SerializeField] SerializableDictionaryBase<EventId, UnityEvent> eventContainer;
 
     [Header("Debug")]
