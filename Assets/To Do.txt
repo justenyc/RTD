@@ -21,3 +21,5 @@ Shambler AI/Movement - Done
  - Track Rotation rarely does not Reset after tackle for some reason - Fixed
  - Sometimes RNG only picks tackle
  - Animation Event was not successfully triggered off of Tackle (sometimes)
+
+Some change
