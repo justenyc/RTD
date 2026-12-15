@@ -19,7 +19,19 @@ Shambler AI/Movement - Done
   > RandomSelector Node - Working?
    > Does not reshuffle on Reset - Fixed?
  - Track Rotation rarely does not Reset after tackle for some reason - Fixed
- - Sometimes RNG only picks tackle
+ - Sometimes RNG only picks tackle - Fixed
  - Animation Event was not successfully triggered off of Tackle (sometimes)
 
-Some change
+Thea Combat
+ - Mouse and Controller Sensitivity
+ - Disable character turning during hitstun
+ - Hitstun effects experimentation
+  > Hitstop
+  > Vignette
+  > Audio
+- Faster throwing animation
+- Guard Functionality (G)
+- Step dash
+ > Input Buffer for Sword > Step
+- Make sword disappear during hitstun (G)
+- Refactor Damage calc so that it can never equal 0 (G)

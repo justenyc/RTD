@@ -101,7 +101,8 @@ public class Hitbox : MonoBehaviour
         Logger.LogMessage($"{other.name} : {other.gameObject.layer}");
         for (int i = 0; i < collisionExceptions.Count; i++)
         {
-            if (other == collisionExceptions[i])
+            Logger.LogMessage($"{other.gameObject} : {collisionExceptions[i].gameObject} | {other.gameObject == collisionExceptions[i].gameObject}");
+            if (other.gameObject == collisionExceptions[i].gameObject)
             {
                 return;
             }
