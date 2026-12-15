@@ -125,7 +125,7 @@ public class Status : MonoBehaviour
         bool physicalDamageType = args.damageType == Hitbox.DamageType.Blunt || args.damageType == Hitbox.DamageType.Slash;
         float defenseCheck = physicalDamageType ? m_physDef : m_elemDef;
 
-        damageCalculation = args.power - defenseCheck;
+        damageCalculation = args.power * (1 - defenseCheck / (defenseCheck + 11)); //Thanks Wyatt Cheng! See (https://www.youtube.com/shorts/HecTqtkoWyg)
         damageCalculation = Mathf.Clamp(damageCalculation, 0, damageCalculation);
 
         DB_SO.instance.statusEffectsSO.ApplyEffect(args, this.gameObject);

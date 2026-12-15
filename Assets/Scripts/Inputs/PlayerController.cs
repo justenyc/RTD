@@ -99,6 +99,8 @@ namespace Player
             public float minCameraVert = -75f;
             public float throwStrength = 10f;
             public int currentAttackindex = -1;
+            [Range(0.1f,1)]
+            public float guardStrength = 0.5f;
         }
 
         [System.Serializable]
@@ -235,6 +237,27 @@ namespace Player
 
             if(args != null)
                 hurtbox.PostOnHurt(m_status.GenerateHbArgs(args));
+        }
+
+        public void OnHurt(Hitbox.Args args)
+        {
+            if (Animator.GetBool("Guard"))
+            {
+                Hitbox.Args newArgs = new Hitbox.ArgsBuilder()
+                    .WithName(args.name)
+                    .WithPower(args.power * (1 - aimProperties.guardStrength))
+                    .WithKnockback(args.knockback * (1 - aimProperties.guardStrength))
+                    .WithDamageType(args.damageType)
+                    .WithExceptions(args.exceptions)
+                    .Build();
+
+                status.TakeDamage(newArgs);
+                Animator.SetTrigger("Hurt");
+                return;
+            }
+
+            status.TakeDamage(args);
+            Animator.SetTrigger("Hurt");
         }
 
         public void OnDeath()
