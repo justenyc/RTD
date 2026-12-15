@@ -21,6 +21,7 @@ public class InputHandler : MonoBehaviour
     public Action<InputAction.CallbackContext> OrbInteract;
     public Action<InputAction.CallbackContext> Burst;
     public Action<InputAction.CallbackContext> OpenMenu;
+    public Action<InputAction.CallbackContext> Step;
 
     private void Awake()
     {
@@ -46,7 +47,7 @@ public class InputHandler : MonoBehaviour
 
     public void OnUseWeapon(InputAction.CallbackContext ctx)
     {
-        if(PlayerController.listeningForInputs) 
+        if (PlayerController.listeningForInputs)
             UseWeapon?.Invoke(ctx);
     }
 
@@ -110,5 +111,10 @@ public class InputHandler : MonoBehaviour
     public void OnOpenMenu(InputAction.CallbackContext ctx)
     {
         OpenMenu?.Invoke(ctx);
+    }
+
+    public void OnStep(InputAction.CallbackContext ctx)
+    {
+        Step?.Invoke(ctx);
     }
 }

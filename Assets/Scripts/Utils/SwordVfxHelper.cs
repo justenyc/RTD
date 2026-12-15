@@ -1,7 +1,9 @@
+using Player;
 using UnityEngine;
 
 public class SwordVfxHelper : MonoBehaviour
 {
+    [SerializeField] PlayerController playerController;
     [SerializeField] GameObject swordObject;
     [SerializeField] GameObject particleObject;
     [SerializeField] ParticleSystem particleObjectSystem;
@@ -14,6 +16,7 @@ public class SwordVfxHelper : MonoBehaviour
         particleObject.SetActive(true);
         particleObjectSystem.Stop();
         particleObjectSystem.Play();
+        playerController.Animator.SetBool("HasSword", true);
     }
 
     public void SwordDisappear()
@@ -24,5 +27,6 @@ public class SwordVfxHelper : MonoBehaviour
         particleObject.SetActive(true);
         particleObjectSystem.Stop();
         particleObjectSystem.Play();
+        playerController.Animator.SetBool("HasSword", false);
     }
 }

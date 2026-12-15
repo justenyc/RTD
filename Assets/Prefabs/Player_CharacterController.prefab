@@ -143,6 +143,7 @@ MonoBehaviour:
   collisionExceptions:
   - {fileID: 393652685395581747}
   - {fileID: 3265216948698605860}
+  - {fileID: 1177759015370390139}
   testArgs:
     name: 
     power: 0
@@ -360,8 +361,8 @@ MonoBehaviour:
       elementIcon: {fileID: 0}
     reqReferences: {fileID: 0}
     isExpanded: 1
-    _keyValues: 07000000080000000100000002000000030000000400000006000000050000000a0000000b0000000c0000000d0000000e0000000f00000010000000110000001200000013000000
-    _keys: 07000000080000000100000002000000030000000400000006000000050000000a0000000b0000000c0000000d0000000e0000000f00000010000000110000001200000013000000
+    _keyValues: 07000000080000000100000002000000030000000400000006000000050000000a0000000b0000000c0000000d0000000e0000000f0000001000000011000000120000001300000009000000
+    _keys: 07000000080000000100000002000000030000000400000006000000050000000a0000000b0000000c0000000d0000000e0000000f0000001000000011000000120000001300000009000000
     _values:
     - m_PersistentCalls:
         m_Calls:
@@ -606,6 +607,20 @@ MonoBehaviour:
         - m_Target: {fileID: 3899284206168989558}
           m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2310791409441910849}
+          m_TargetAssemblyTypeName: EventBus_Thea, Assembly-CSharp
+          m_MethodName: SetCanCancel
           m_Mode: 6
           m_Arguments:
             m_ObjectArgument: {fileID: 0}
@@ -6315,6 +6330,7 @@ MonoBehaviour:
     minCameraVert: -75
     throwStrength: 20
     currentAttackindex: -1
+    guardStrength: 0.5
   m_sprintProperties:
     sprintSpeed: 4
     cameraRotateSpeed: 50
@@ -6813,9 +6829,9 @@ MonoBehaviour:
   OnHurt:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 4680991544709003436}
-        m_TargetAssemblyTypeName: Status, Assembly-CSharp
-        m_MethodName: TakeDamage
+      - m_Target: {fileID: 361677365776527987}
+        m_TargetAssemblyTypeName: Player.PlayerController, Assembly-CSharp
+        m_MethodName: OnHurt
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -7330,6 +7346,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 272808bf1545f3b46ba3a242e3c96fc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SwordVfxHelper
+  playerController: {fileID: 361677365776527987}
   swordObject: {fileID: 5181988407373859523}
   particleObject: {fileID: 3235842700105938390}
   particleObjectSystem: {fileID: 6996342822502345994}
@@ -7655,12 +7672,12 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 0cff925df9ea07e418294e3cabe524da,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cff925df9ea07e418294e3cabe524da,
         type: 3}
       propertyPath: m_LocalScale.y
-      value: 1
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cff925df9ea07e418294e3cabe524da,
         type: 3}
@@ -7670,17 +7687,17 @@ PrefabInstance:
     - target: {fileID: -8679921383154817045, guid: 0cff925df9ea07e418294e3cabe524da,
         type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.0002556323
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cff925df9ea07e418294e3cabe524da,
         type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.000501859
+      value: 0.0005
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cff925df9ea07e418294e3cabe524da,
         type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.000020063924
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: -8679921383154817045, guid: 0cff925df9ea07e418294e3cabe524da,
         type: 3}

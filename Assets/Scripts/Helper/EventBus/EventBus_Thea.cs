@@ -55,8 +55,15 @@ public class EventBus_Thea : EventBus
         animator.SetFloat("HitstunAnim", f);
     }
 
+    public void SetCanCancel(bool b)
+    {
+        animator.SetBool("CanCancel", b);
+    }
+
     public void ResetAnimParams()
     {
         animator.SetFloat("HitstunAnim", 0);
+        animator.SetInteger("Step", 0);
+        animator.SetBool("CanCancel", false);
     }
 }

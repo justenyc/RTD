@@ -41,6 +41,7 @@ namespace Player
             m_manager.inputHandler.UseCurrentItem += OnUseCurrentItem;
             m_manager.inputHandler.UseWeapon += OnUseWeapon;
             m_manager.inputHandler.Guard += OnGuard;
+            m_manager.inputHandler.Step += OnStep;
 
             m_manager.eventBus.GetEvent(EventBus_Thea.EventId.EnableMovement).AddListener(CheckInputForStartupException);
 
@@ -77,6 +78,7 @@ namespace Player
             m_manager.inputHandler.UseCurrentItem -= OnUseCurrentItem;
             m_manager.inputHandler.UseWeapon -= OnUseWeapon;
             m_manager.inputHandler.Guard -= OnGuard;
+            m_manager.inputHandler.Step -= OnStep;
 
             m_manager.eventBus.GetEvent(EventBus_Thea.EventId.EnableMovement).RemoveListener(CheckInputForStartupException);
 
@@ -115,6 +117,8 @@ namespace Player
         {
             if (!m_manager.canMove || m_manager.useRootMotion)
             {
+                isMoving = false;
+                m_manager.Animator.SetBool("IsMoving", isMoving);
                 return;
             }
 
@@ -217,6 +221,29 @@ namespace Player
             {
                 m_manager.Animator.SetBool("Guard", false);
                 m_manager.Animator.ResetTrigger("Attack");
+            }
+        }
+
+        void OnStep(InputAction.CallbackContext context)
+        {
+            if (!m_manager.listeningForInputs)
+            {
+                return;
+            }
+
+            if (context.performed)
+            {
+                //Use raw input data instead so the player can buffer their dodge direction
+                int vectorCheck = Mathf.Abs(m_manager.inputHandler.moveVector.x) - Mathf.Abs(m_manager.inputHandler.moveVector.y) > 0 ? 
+                    1 * Mathf.Sign(m_manager.inputHandler.moveVector.x) > 0 ? 2 : 4 : 
+                    1 * Mathf.Sign(m_manager.inputHandler.moveVector.y) > 0 ? 1 : 3;
+
+                m_manager.Animator.SetInteger("Step", vectorCheck);
+            }
+
+            if (context.canceled)
+            {
+                m_manager.Animator.SetInteger("Step", 0);
             }
         }
         #endregion
