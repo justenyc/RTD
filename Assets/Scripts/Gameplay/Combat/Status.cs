@@ -199,10 +199,10 @@ public class Status : MonoBehaviour
         hurtbox.PostOnHurt(GenerateHbArgs(args));
     }
 
-    public void GenericDie()
+    public void GenericDie(GameObject go)
     {
         HealthHitZero.RemoveAllListeners();
-        Destroy(this.gameObject);
+        Destroy(go, 300f);
     }
 
     /// <summary>

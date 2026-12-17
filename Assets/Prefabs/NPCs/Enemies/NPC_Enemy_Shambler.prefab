@@ -231,6 +231,7 @@ MonoBehaviour:
   - {fileID: 8338718030468567475}
   - {fileID: 4970111305761115114}
   testArgs:
+    transform: {fileID: 0}
     name: 
     power: 0
     knockback: 0
@@ -381,6 +382,7 @@ MonoBehaviour:
   - {fileID: 8338718030468567475}
   - {fileID: 4970111305761115114}
   testArgs:
+    transform: {fileID: 0}
     name: 
     power: 0
     knockback: 0
@@ -812,7 +814,7 @@ PrefabInstance:
     - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
         type: 3}
       propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
         type: 3}
@@ -836,9 +838,39 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
         type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[3].m_Mode
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
       propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 8614230739553245178}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 6108455913265526328}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 8338718030468567475}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[3].m_Target
+      value: 
+      objectReference: {fileID: 7054650494488988376}
     - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
         type: 3}
       propertyPath: StanceThreshKnockdownEvent.m_PersistentCalls.m_Calls.Array.size
@@ -851,8 +883,38 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
         type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[3].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
       propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: SetTrigger
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: set_enabled
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: set_enabled
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
+      value: GenericDie
       objectReference: {fileID: 0}
     - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
         type: 3}
@@ -931,6 +993,21 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
         type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: Unity.Behavior.BehaviorGraphAgent, Unity.Behavior
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: UnityEngine.CharacterController, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[3].m_TargetAssemblyTypeName
+      value: Status, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
       propertyPath: StanceThreshKnockdownEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
@@ -944,6 +1021,16 @@ PrefabInstance:
       propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_StringArgument
       value: Death
       objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 3336176869382925709}
     - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
         type: 3}
       propertyPath: StanceThreshMedEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -988,6 +1075,21 @@ PrefabInstance:
         type: 3}
       propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
+        type: 3}
+      propertyPath: HealthHitZero.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
         type: 3}
@@ -1356,12 +1458,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 083a085812ae4214884f9ee919d5b56e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BHV_EnemyVision
+--- !u!1 &3336176869382925709 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4430649974335657681, guid: 386b0ee1f056bc643ae633269efc8d08,
+    type: 3}
+  m_PrefabInstance: {fileID: 1382798060684278620}
+  m_PrefabAsset: {fileID: 0}
 --- !u!136 &4970111305761115114 stripped
 CapsuleCollider:
   m_CorrespondingSourceObject: {fileID: 6325814084153651382, guid: 386b0ee1f056bc643ae633269efc8d08,
     type: 3}
   m_PrefabInstance: {fileID: 1382798060684278620}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6108455913265526328 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5185111880393035108, guid: 386b0ee1f056bc643ae633269efc8d08,
+    type: 3}
+  m_PrefabInstance: {fileID: 1382798060684278620}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f0038c16c34866b4f9e25c9c0dc0f7e6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.Behavior::Unity.Behavior.BehaviorGraphAgent
 --- !u!114 &7054650494488988376 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8275233189432373636, guid: 386b0ee1f056bc643ae633269efc8d08,
