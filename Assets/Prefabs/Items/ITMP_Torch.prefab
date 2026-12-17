@@ -5101,6 +5101,7 @@ MonoBehaviour:
         m_CallState: 2
   collisionExceptions: []
   testArgs:
+    transform: {fileID: 0}
     name: 
     power: 0
     knockback: 0
@@ -5523,7 +5524,7 @@ GameObject:
   - component: {fileID: 5933217966402716435}
   - component: {fileID: 8287142583876918778}
   - component: {fileID: 1114456375824015935}
-  m_Layer: 2
+  m_Layer: 14
   m_Name: Collider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
