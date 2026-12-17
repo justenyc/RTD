@@ -127,6 +127,7 @@ namespace Player
 
             inputHandler.CycleItemNext += CycleItemNext;
             inputHandler.CycleItemPrev += CycleItemPrev;
+            inputHandler.OpenMenu += OnOpenMenu;
 
             m_currentState = new FreeMovementState(this);
         }
@@ -210,6 +211,13 @@ namespace Player
             {
                 inventory.MoveCurrentItemIndex(1);
             }
+        }
+
+
+        public void OnOpenMenu(InputAction.CallbackContext context)
+        {
+            GameStateManager.instance.IsPaused = !GameStateManager.instance.IsPaused;
+            InGameUiManager.instance.OpenPauseMenu(GameStateManager.instance.IsPaused);
         }
 
         public void SetState(IPlayerState newState)

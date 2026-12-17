@@ -11,7 +11,7 @@ public class GameStateManager : MonoBehaviour
         set
         {
             isPaused = value;
-            Logger.LogMessage($"Changing isPaused to {value}");
+            //Logger.LogMessage($"Changing isPaused to {value}");
             if(isPaused)
             {
                 Time.timeScale = 0;
@@ -31,5 +31,6 @@ public class GameStateManager : MonoBehaviour
         }
 
         instance = this;
+        IsPaused = false;
     }
 }
