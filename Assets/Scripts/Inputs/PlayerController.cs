@@ -241,8 +241,8 @@ namespace Player
 
         public void OnHurt(Hitbox.Args args)
         {
-            if (Animator.GetBool("Guard"))
-            {
+            if (Animator.GetBool("Guard") && IsInFront(transform, args.transform))
+            { 
                 Hitbox.Args newArgs = new Hitbox.ArgsBuilder()
                     .WithName(args.name)
                     .WithPower(args.power * (1 - aimProperties.guardStrength))
@@ -256,8 +256,18 @@ namespace Player
                 return;
             }
 
-            status.TakeDamage(args);
+            Animator.SetBool("Guard", false);
             Animator.SetTrigger("Hurt");
+            status.TakeDamage(args);
+        }
+
+        bool IsInFront(Transform observer, Transform target)
+        {
+            Vector3 directionToTarget = target.position - observer.position;
+            float dot = Vector3.Dot(observer.forward, directionToTarget);
+
+            Logger.LogMessage($"{dot}");
+            return dot > 0f; // > 0 is in front, < 0 is behind, 0 is directly to the side
         }
 
         public void OnDeath()

@@ -57,6 +57,11 @@ public class Status : MonoBehaviour
     public UnityEvent StanceThreshHeavyEvent;
     public UnityEvent StanceThreshKnockdownEvent;
 
+    void Awake()
+    {
+        CalculateStats();
+    }
+
     public void CalculateStats()
     {
         m_maxHealth = baseStatProfile.BaseHp * (1 + baseStatProfile.Constitution / 100 * m_level);
@@ -214,6 +219,7 @@ public class Status : MonoBehaviour
         //power = damageType == Hitbox.DamageType.Slash || damageType == Hitbox.DamageType.Blunt ? m_physAtk : m_elemAtk;
 
         Hitbox.Args args = new Hitbox.ArgsBuilder()
+            .WithTransform(transform)
             .WithPower(power)
             .WithKnockback(baseArgs.knockback)
             .WithDamageType(baseArgs.damageType)

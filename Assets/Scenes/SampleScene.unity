@@ -2060,6 +2060,7 @@ MonoBehaviour:
         m_CallState: 2
   collisionExceptions: []
   testArgs:
+    transform: {fileID: 767816141}
     name: Test
     power: 0
     knockback: 10

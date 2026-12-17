@@ -28,6 +28,7 @@ public class Hitbox : MonoBehaviour
     [System.Serializable]
     public class Args
     {
+        public Transform transform;
         public string name = "";
         public float power = 0;
         public float knockback = 0;
@@ -41,6 +42,12 @@ public class Hitbox : MonoBehaviour
     public class ArgsBuilder
     {
         Args args = new Args();
+
+        public ArgsBuilder WithTransform(Transform _transform)
+        {
+            args.transform = _transform;
+            return this;
+        }
 
         public ArgsBuilder WithName(string _name)
         {
@@ -135,6 +142,7 @@ public class Hitbox : MonoBehaviour
     {
         Args a = new ArgsBuilder()
             .WithName("TEST")
+            .WithTransform(transform)
             .WithPower(11)
             .WithDamageType(DamageType.Blunt)
             .Build();

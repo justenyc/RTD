@@ -55,3 +55,10 @@ MonoBehaviour:
     - 0
     - 0
     - 0
+  baseStance: 100
+  stanceRecovCd: 1
+  stanceRecovSpeed: 1
+  stanceThresholdLight: 99
+  stanceThresholdMedium: 50
+  stanceThresholdHeavy: 25
+  stanceThresholdKnockdown: 0
