@@ -15,6 +15,7 @@ public class InteractionHub : MonoBehaviour
         if(other.TryGetComponent(out Interactable interactable))
         {
             interactables.Add(interactable);
+            interactable.SetHub(this);
             //HighlightInteractable(GetNearestInteractable());
         }
     }
@@ -24,8 +25,9 @@ public class InteractionHub : MonoBehaviour
         if (other.TryGetComponent(out Interactable interactable))
         {
             interactables.Remove(interactable);
+            interactable.SetHub(null);
 
-            if(interactables.Count < 1)
+            if (interactables.Count < 1)
             {
                 highlighterMF.gameObject.SetActive(false);
                 return;
@@ -33,6 +35,13 @@ public class InteractionHub : MonoBehaviour
 
             //HighlightInteractable(GetNearestInteractable());
         }
+    }
+
+    public void ForciblyRemove(Interactable interactable)
+    {
+        interactable.SetHub(null);
+        interactables.Remove(interactable);
+        highlighterMF.transform.parent = this.transform;
     }
 
     public Interactable GetNearestInteractable()

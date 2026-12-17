@@ -147,6 +147,8 @@ namespace Player
 
         void OnUseCurrentItem(InputAction.CallbackContext context)
         {
+            if (m_manager.inventory.GetCount() < 1) return;
+
             if (context.performed)
             {
                 m_manager.Animator.SetBool("UseItem", context.control.IsPressed());

@@ -10,6 +10,7 @@ public class Item
     public Sprite uiThumbnail;
     public Hitbox.DamageType damageType;
     public float potency;
+    public float density = 10;
     public float size = 1;
     public int consumptionRate = 1;
     public int maxStacks = 99;
@@ -40,7 +41,7 @@ public class Item
             });
     }
 
-    public void Throw(RigidbodyThrower thrower, Vector3 direction, float throwStrength, int framesToDelayThrow = 0)
+    public void Throw(RigidbodyThrower thrower, Vector3 direction, float throwStrength, int framesToDelayThrow = 0, Action onSuccessCallback = null)
     {
         var rb = projectilePrefab?.GetComponent<Rigidbody>();
         if (rb == null)
@@ -52,5 +53,7 @@ public class Item
         var projectile = thrower.Prewarm(projectilePrefab);
         projectile.GetComponentInChildren<Item_Projectile>().InitProtocol(this, thrower.gameObject, thrower.transform.root.GetComponentsInChildren<Collider>());
         thrower.StartCoroutine(Helper.DelayActionByFixedTimeFrames(() => thrower.ThrowGameObject(projectile, direction.normalized * throwStrength + Vector3.up * throwStrength * 0.1f), framesToDelayThrow));
+
+        onSuccessCallback?.Invoke();
     }
 }

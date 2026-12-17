@@ -33,6 +33,7 @@ public class Item_Projectile : MonoBehaviour
 
         args = new Hitbox.ArgsBuilder()
             .WithPower(_item.potency)
+            .WithKnockback(_item.density)
             .WithDamageType(_item.damageType)
             .Build();
 

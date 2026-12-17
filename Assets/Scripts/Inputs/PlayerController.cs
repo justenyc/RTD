@@ -294,14 +294,14 @@ namespace Player
             var itemToThrow = inventory.GetCurrentItem();
             Vector3 throwDir = (Camera.main.transform.forward.normalized * aimProperties.throwStrength) - (rigidbodyThrower.transform.right + -Camera.main.transform.right);
 
-            itemToThrow.Throw(rigidbodyThrower, throwDir, aimProperties.throwStrength);
+            itemToThrow.Throw(rigidbodyThrower, throwDir, aimProperties.throwStrength, onSuccessCallback: () => inventory.AddOrRemoveItemFromInventory(itemToThrow, -1));
             return;
         }
 
         public void UseCurrentItem()
         {
             var itemToUse = inventory.GetCurrentItem();
-            itemToUse.Use(this.gameObject);
+            itemToUse.Use(this.gameObject, (go) => inventory.AddOrRemoveItemFromInventory(itemToUse, -1));
             return;
         }
     }

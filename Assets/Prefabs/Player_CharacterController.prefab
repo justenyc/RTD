@@ -145,6 +145,7 @@ MonoBehaviour:
   - {fileID: 3265216948698605860}
   - {fileID: 1177759015370390139}
   testArgs:
+    transform: {fileID: 0}
     name: 
     power: 0
     knockback: 0
@@ -6684,6 +6685,22 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 811a68af-e3a5-45d2-b3e1-beb34e07f7f2
     m_ActionName: TestRebinding/Dpad Action
+  - m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 4805579727986716901}
+        m_TargetAssemblyTypeName: InputHandler, Assembly-CSharp
+        m_MethodName: OnStep
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+    m_ActionId: 48573961-ac16-49a9-8622-e3f3300c1ebc
+    m_ActionName: 'Player/Step[/Keyboard/shift]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -7423,6 +7440,16 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8282494046016062664, guid: 383f8988d73bb5244b4bca72a6cb10b2,
+        type: 3}
+      propertyPath: exceptions.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8282494046016062664, guid: 383f8988d73bb5244b4bca72a6cb10b2,
+        type: 3}
+      propertyPath: 'exceptions.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1177759015370390139}
     - target: {fileID: 8369583537291935974, guid: 383f8988d73bb5244b4bca72a6cb10b2,
         type: 3}
       propertyPath: m_LocalScale.x

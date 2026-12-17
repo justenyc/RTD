@@ -10,8 +10,10 @@ public class InGameUiManager : MonoBehaviour
 
     [Header("References")]
     [SerializeField] TextMeshProUGUI messageTMP;
+    [SerializeField] TextMeshProUGUI quantityNum;
     [SerializeField] RectTransform healthBar;
     [SerializeField] RectTransform lightMeter;
+    [SerializeField] PauseMenuController pauseMenuController;
 
     [Header("Settings")]
     [SerializeField] float nextCharDelayTime = 0.1f;
@@ -50,6 +52,16 @@ public class InGameUiManager : MonoBehaviour
     {
         float f = Mathf.Clamp01(s.CurrentHealth / s.MaxHealth);
         healthBar.localScale = new Vector3(1, f, 1);
+    }
+
+    public void UpdateQuantityNum(string num)
+    {
+        quantityNum.text = $"x{num}";
+    }
+
+    public void OpenPauseMenu(bool b)
+    {
+        pauseMenuController.OpenMenu(b);
     }
 
     public void DisplayMessage(List<string> message, System.Action _onMessageComplete = null)

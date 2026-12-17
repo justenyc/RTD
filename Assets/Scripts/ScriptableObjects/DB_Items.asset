@@ -18,12 +18,14 @@ MonoBehaviour:
     uiThumbnail: {fileID: 21300000, guid: 14b58888221383a4581df9a31dd5f26a, type: 3}
     damageType: 3
     potency: 10
+    density: 30
     size: 1
     consumptionRate: 1
     maxStacks: 99
     onUseAnimID: 0
     onUsePrefab: {fileID: 0}
-    projectilePrefab: {fileID: 0}
+    projectilePrefab: {fileID: 6417772369610588347, guid: 4b01d6f8e3d8bce4696e56ecf163ffcf,
+      type: 3}
     onCollisionVfx: {fileID: 0}
     onUseEffect: 1
     onCollisionEffects: 
@@ -32,6 +34,7 @@ MonoBehaviour:
     uiThumbnail: {fileID: 21300000, guid: 75cb6680d707eda4280ad52eacf3ace9, type: 3}
     damageType: 2
     potency: 1
+    density: 0
     size: 1
     consumptionRate: 1
     maxStacks: 99
@@ -48,6 +51,7 @@ MonoBehaviour:
     uiThumbnail: {fileID: 0}
     damageType: 0
     potency: 0
+    density: 0
     size: 1
     consumptionRate: 1
     maxStacks: 99
@@ -62,6 +66,7 @@ MonoBehaviour:
     uiThumbnail: {fileID: 21300000, guid: 4f0d81e60c1f5f2478ac0921388bd346, type: 3}
     damageType: 2
     potency: 1
+    density: 80
     size: 2
     consumptionRate: 1
     maxStacks: 99

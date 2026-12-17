@@ -31,12 +31,16 @@ public class Inventory : MonoBehaviour
 
     private void Start()
     {
-        if (DB_SO.instance.itemSO != null)
-        {
-            AddOrRemoveItemFromInventory(DB_SO.instance.itemSO.GetItem("Firebomb"), 10);
-            AddOrRemoveItemFromInventory(DB_SO.instance.itemSO.GetItem("Torch"), 10);
-            AddOrRemoveItemFromInventory(DB_SO.instance.itemSO.GetItem("Nectar"), 10);
-        }
+        ////Forcibly add some items for testing
+        //if (DB_SO.instance.itemSO != null)
+        //{
+        //    AddOrRemoveItemFromInventory(DB_SO.instance.itemSO.GetItem("Firebomb"), 10);
+        //    AddOrRemoveItemFromInventory(DB_SO.instance.itemSO.GetItem("Torch"), 10);
+        //    AddOrRemoveItemFromInventory(DB_SO.instance.itemSO.GetItem("Nectar"), 10);
+        //}
+
+        if (inventory.Count < 1)
+            return;
 
         m_currentInventoryIndex = Mathf.Clamp(m_currentInventoryIndex, 0, inventory.Count - 1);
 
@@ -67,6 +71,10 @@ public class Inventory : MonoBehaviour
         if (slot != null && slot.amount < slot.max)
         {
             inventory[slot.inventoryIndex].amount += amount;
+            if (m_currentItem == item.itemName)
+            {
+                InGameUiManager.instance.UpdateQuantityNum(inventory[slot.inventoryIndex].amount.ToString());
+            }
 
             if (inventory[slot.inventoryIndex].amount < 1)
             {
@@ -79,6 +87,7 @@ public class Inventory : MonoBehaviour
                 }
 
                 inventory.Remove(slot);
+                MoveCurrentItemIndex(1);
             }
             return 1;
         }
@@ -90,15 +99,24 @@ public class Inventory : MonoBehaviour
         }
 
         inventory.Add(new InventorySlot(inventory.Count, item.itemName, amount, item.maxStacks));
+        InGameUiManager.instance.UpdateQuantityNum(inventory[0].amount.ToString());
+        if(inventory.Count < 2) MoveCurrentItemIndex(1);
         return 0;
     }
 
     public int MoveCurrentItemIndex(int direction)
     {
+        if(inventory.Count < 1)
+        {
+            m_currentItem = "";
+            return 0;
+        }
+
         direction = Mathf.Clamp(direction, -1, 1);
         m_currentInventoryIndex += direction;
         m_currentInventoryIndex = m_currentInventoryIndex > inventory.Count - 1 ? 0 : m_currentInventoryIndex < 0 ? inventory.Count - 1 : m_currentInventoryIndex;
         m_currentItem = inventory[m_currentInventoryIndex].itemName;
+        InGameUiManager.instance.UpdateQuantityNum(inventory[m_currentInventoryIndex].amount.ToString());
         PlayerStatusHudController.Instance?.SetCurrentItemThumbnail(GetCurrentItem().uiThumbnail);
         return m_currentInventoryIndex;
     }
@@ -133,5 +151,10 @@ public class Inventory : MonoBehaviour
         }
 
         item.Use(this.gameObject, (e) => AddOrRemoveItemFromInventory(item, -item.consumptionRate));
+    }
+
+    public int GetCount()
+    {
+        return inventory.Count;
     }
 }
