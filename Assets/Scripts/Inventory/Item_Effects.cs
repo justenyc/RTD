@@ -91,7 +91,7 @@ public static class Item_Effects
     {
         Collider[] overlaps = Physics.OverlapBox(go.transform.position, go.transform.lossyScale * item.size / 2);
         Hitbox.Args hitboxArgs = new Hitbox.ArgsBuilder()
-            .WithPower(1f)
+            .WithPower(item.potency/2)
             .WithDamageType(Hitbox.DamageType.Explosive)
             .Build();
 
