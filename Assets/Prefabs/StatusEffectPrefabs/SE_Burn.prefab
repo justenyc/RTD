@@ -4854,7 +4854,7 @@ MonoBehaviour:
   power: 1
   damageTickRate: 30
   spreadRate: 2
-  spreadRadius: 4.5
+  spreadRadius: 5
   spreadChance: 100
   fireParticles: {fileID: 2018117623458606840}
   lifeTick: 0
