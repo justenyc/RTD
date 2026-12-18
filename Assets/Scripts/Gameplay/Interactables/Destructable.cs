@@ -20,7 +20,7 @@ public class Destructable : MonoBehaviour
 
     public void OverrideBurnTime(ref float newTime)
     {
-        newTime = burnTime;
+        newTime = burnTime * Random.Range(0.8f, 1.2f);
     }
 
     /// <summary>

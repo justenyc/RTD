@@ -1,3 +1,4 @@
+using Player;
 using UnityEngine;
 
 public class StatusEffect_Burn : MonoBehaviour, IStatusEffect
@@ -110,11 +111,16 @@ public class StatusEffect_Burn : MonoBehaviour, IStatusEffect
             Logger.LogMessage($"Found another burn effect on {col.name}: {col.transform.GetComponentInChildren<StatusEffect_Burn>() != null}");
             if (col.transform.GetComponentInChildren<StatusEffect_Burn>() != null)
             {
-                return;
+                continue;
             }
 
             Status s = col.transform.GetComponent<Status>();
             Destructable d = col.transform.GetComponent<Destructable>();
+
+            if(s?.GetComponent<PlayerController>() != null)
+            {
+                continue;
+            }
 
             if (s != null || d != null)
             {
