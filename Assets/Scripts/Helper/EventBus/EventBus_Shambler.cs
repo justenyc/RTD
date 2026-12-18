@@ -3,11 +3,14 @@ using UnityEngine.Events;
 using RotaryHeart.Lib.SerializableDictionary;
 using DG.Tweening;
 using System.Collections;
+using UnityEngine.AI;
 
 public class EventBus_Shambler : EventBus
 {
     [SerializeField] Status status;
     [SerializeField] Animator animator;
+    [SerializeField] CharacterController characterController;
+    [SerializeField] NavMeshAgent agent;
     [SerializeField] AttackDB_SO attackDB;
     [SerializeField] BHV_EnemyVision vision;
     [SerializeField] float tackleDuration = 0.5f;
@@ -21,6 +24,7 @@ public class EventBus_Shambler : EventBus
     [SerializeField] LateUpdateUtil lateUpdateUtil;
     [SerializeField] Vector3 startPos;
     [SerializeField] Vector3 lungeVelocity;
+    [SerializeField] bool isLunging;
 
     [System.Serializable]
     public enum EventId
@@ -85,7 +89,27 @@ public class EventBus_Shambler : EventBus
 
     public void LungeLerp()
     {
+        Logger.LogMessage($"Velocity: {lungeVelocity} * {Time.deltaTime} : {lungeVelocity * Time.deltaTime}");
         transform.Translate(lungeVelocity * Time.deltaTime, Space.World);
+    }
+
+    private void OnAnimatorMove()
+    {
+        if (isLunging)
+        {
+            LungeLerp();
+            return;
+        }
+
+        // Update position based on animation movement using navigation surface height
+        Vector3 position = animator.rootPosition;
+        position.y = agent.nextPosition.y;
+        transform.position = position;
+    }
+
+    public void SetIsLunging(bool b)
+    {
+        isLunging = b;
     }
 
     //public void LungeToTarget()
