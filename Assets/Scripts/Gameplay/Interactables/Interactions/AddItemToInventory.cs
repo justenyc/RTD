@@ -4,6 +4,7 @@ using UnityEngine;
 public class AddItemToInventory : Interactable
 {
     [SerializeField] GameObject rootObj;
+    [SerializeField] float destroyDelay = 0f;
     [SerializeField] int amount;
     //TODO: Make this a dropdown menu
     [SerializeField] string itemName;
@@ -38,7 +39,7 @@ public class AddItemToInventory : Interactable
             transform.position = transform.position + Vector3.up * 1000;
 
             hub.ForciblyRemove(this);
-            Destroy(rootObj, 1f); 
+            Destroy(rootObj, destroyDelay); 
             return;
         }
 
@@ -47,7 +48,7 @@ public class AddItemToInventory : Interactable
         if (destroyAfterInteract)
         {
             hub.ForciblyRemove(this);
-            Destroy(this.gameObject, 1f);
+            Destroy(this.gameObject, destroyDelay);
         }
     }
 }
