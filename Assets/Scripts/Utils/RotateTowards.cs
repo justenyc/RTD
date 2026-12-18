@@ -5,7 +5,7 @@ public class RotateTowards : MonoBehaviour
     public Transform targetTransform;
     public Vector3 target;
 
-    void Update()
+    void LateUpdate()
     {
         if (targetTransform != null)
         {
@@ -13,6 +13,8 @@ public class RotateTowards : MonoBehaviour
             transform.LookAt(target);
             return;
         }
+
+        transform.LookAt(target);
     }
 
     public void OverrideTargetTransform(Vector3 position)

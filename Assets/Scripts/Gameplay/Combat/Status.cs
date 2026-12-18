@@ -60,13 +60,14 @@ public class Status : MonoBehaviour
     void Awake()
     {
         CalculateStats();
+        m_currentHealth = m_maxHealth;
     }
 
     public void CalculateStats()
     {
         m_maxHealth = baseStatProfile.BaseHp * (1 + baseStatProfile.Constitution / 100 * m_level);
 
-        m_currentHealth = m_maxHealth;
+        //m_currentHealth = m_maxHealth;
 
         m_physDef = baseStatProfile.PhysDef * (1 + baseStatProfile.Toughness / 100 * m_level);
 
