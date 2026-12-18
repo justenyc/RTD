@@ -87,6 +87,7 @@ public class Inventory : MonoBehaviour
                 }
 
                 inventory.Remove(slot);
+                UpdateIndices();
                 MoveCurrentItemIndex(1);
             }
             return 1;
@@ -102,6 +103,15 @@ public class Inventory : MonoBehaviour
         InGameUiManager.instance.UpdateQuantityNum(inventory[0].amount.ToString());
         if(inventory.Count < 2) MoveCurrentItemIndex(1);
         return 0;
+    }
+
+    void UpdateIndices()
+    {
+        if (inventory.Count < 1) return;
+        for (int ii = 0; ii < inventory.Count; ii++)
+        {
+            inventory[ii].inventoryIndex = ii;
+        }
     }
 
     public int MoveCurrentItemIndex(int direction)
