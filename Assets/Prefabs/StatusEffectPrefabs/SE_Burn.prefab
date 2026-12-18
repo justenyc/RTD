@@ -4851,10 +4851,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StatusEffect_Burn
   lifeTime: 10
-  power: 0.1
-  damageTickRate: 0
-  spreadRate: 5
-  spreadRadius: 5
+  power: 1
+  damageTickRate: 30
+  spreadRate: 2
+  spreadRadius: 4.5
   spreadChance: 100
   fireParticles: {fileID: 2018117623458606840}
   lifeTick: 0
