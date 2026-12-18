@@ -5,6 +5,15 @@ public class PauseMenuController : MonoBehaviour
 {
     [SerializeField] CanvasGroup pauseMenuCG;
 
+    private void Awake()
+    {
+        if(SceneManager.GetActiveScene().name == "MainMenu")
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+    }
+
     public void Resume()
     {
         GameStateManager.instance.IsPaused = !GameStateManager.instance.IsPaused;
